@@ -1,0 +1,52 @@
+name: PetCare CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint-and-test:
+    name: Проверка кода и Unit-тесты API
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Python syntax (py_compile)
+        run: |
+          python -m py_compile main.py models.py schemas.py auth.py database.py test_main.py
+
+      - name: Run Unit Tests (pytest)
+        run: |
+          pytest -v test_main.py
+
+  docker-build:
+    name: Сборка и проверка Docker-образа
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t petcare-app:latest .
+
+      - name: Run container and verify healthcheck
+        run: |
+          docker run -d --name petcare-test -p 8000:8000 petcare-app:latest
+          sleep 5
+          curl --fail http://127.0.0.1:8000/api/v1/health
+          docker stop petcare-test

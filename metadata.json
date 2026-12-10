@@ -1,0 +1,6 @@
+{
+  "name": "PetCare — забота о питомцах",
+  "description": "Сервис заботы о питомцах с медицинской картой, совместным доступом, расписанием процедур, ИИ-распознаванием документов и контролем питания",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

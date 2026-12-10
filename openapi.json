@@ -1,0 +1,683 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PetCare API v1",
+    "version": "1.3.0",
+    "description": "REST API сервиса **PetCare** для комплексной заботы о домашних питомцах.\n\n### Основные возможности API\n- **JWT-авторизация** (`Authorization: Bearer <token>`) и мгновенный вход в предзаполненные демо-аккаунты.\n- **Карточки питомцев и совместный доступ** по уникальному коду (`PET-XXXX-...`).\n- **Здоровье, вакцинация, вес и назначения** с автоматическим планированием повторных процедур.\n- **Питание и интервалы кормления** с журналом приёмов пищи и сравнением рационов.\n- **ИИ-распознавание документов** (`POST /api/v1/documents/recognize`) через LLM Proxy.\n- **Pet Match** — рекомендательный алгоритм подбора друзей и пар для питомцев."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Текущий сервер (FastAPI / Express API)"
+    },
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Локальный сервер FastAPI (uvicorn)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Авторизация и профиль",
+      "description": "Регистрация, вход по email/паролю, быстрый вход в демо-аккаунты и управление профилем владельца (JWT Bearer)."
+    },
+    {
+      "name": "Питомцы и совместный уход",
+      "description": "Создание карточек питомцев, редактирование, удаление и подключение совладельцев по коду совместного ухода."
+    },
+    {
+      "name": "Здоровье, вес и назначения",
+      "description": "Медицинская карта (прививки, обработки, визиты к врачу), динамика веса и курсы приёма препаратов."
+    },
+    {
+      "name": "Питание и рацион",
+      "description": "Ежедневное расписание кормлений (точное время и интервал), дневник кормлений и база оценок кормов."
+    },
+    {
+      "name": "Уход и напоминания",
+      "description": "Напоминания по московскому времени (Europe/Moscow), интервальные повторы (каждые N дней/месяцев), отметка выполнения и перенос."
+    },
+    {
+      "name": "Документы и ИИ-распознавание",
+      "description": "Хранение ветеринарных паспортов, анализов и заключений, а также OCR-распознавание фото документов через LLM Proxy."
+    },
+    {
+      "name": "Список покупок",
+      "description": "Общий список покупок для питомца с отметкой о покупке совладельцами."
+    },
+    {
+      "name": "Журнал активности",
+      "description": "Лента последних действий владельцев и участников совместного ухода."
+    },
+    {
+      "name": "Знакомства питомцев (Pet Match)",
+      "description": "Анкеты для поиска друзей и пар, скоринг совместимости, лайки/пропуски и взаимные симпатии."
+    },
+    {
+      "name": "Системные маршруты",
+      "description": "Проверка работоспособности сервиса (Healthcheck)."
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Передайте JWT-токен, полученный при входе или демо-логине: `Bearer <access_token>`"
+      }
+    },
+    "schemas": {
+      "UserRegister": {
+        "type": "object",
+        "required": ["full_name", "email", "password"],
+        "properties": {
+          "full_name": { "type": "string", "example": "Илья Петров" },
+          "email": { "type": "string", "format": "email", "example": "user@petcare.app" },
+          "password": { "type": "string", "example": "secret123" },
+          "timezone": { "type": "string", "default": "Europe/Moscow", "example": "Europe/Moscow" }
+        }
+      },
+      "UserLogin": {
+        "type": "object",
+        "required": ["email", "password"],
+        "properties": {
+          "email": { "type": "string", "format": "email", "example": "demo1@petcare.app" },
+          "password": { "type": "string", "example": "demo123" }
+        }
+      },
+      "UserOut": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "full_name": { "type": "string", "example": "Илья" },
+          "email": { "type": "string", "example": "demo1@petcare.app" },
+          "timezone": { "type": "string", "example": "Europe/Moscow" }
+        }
+      },
+      "TokenResponse": {
+        "type": "object",
+        "properties": {
+          "access_token": { "type": "string", "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." },
+          "token_type": { "type": "string", "example": "bearer" },
+          "user": { "$ref": "#/components/schemas/UserOut" }
+        }
+      },
+      "PetCreate": {
+        "type": "object",
+        "required": ["name", "species", "birth_date"],
+        "properties": {
+          "name": { "type": "string", "example": "Мурка" },
+          "species": { "type": "string", "example": "Кошка" },
+          "breed": { "type": "string", "example": "Шотландская вислоухая" },
+          "birth_date": { "type": "string", "format": "date", "example": "2023-03-14" },
+          "sex": { "type": "string", "example": "Самка" },
+          "sterilized": { "type": "boolean", "example": true },
+          "microchip_number": { "type": "string", "nullable": true, "example": "643094100284912" },
+          "notes": { "type": "string", "nullable": true, "example": "Домашняя, спокойная" },
+          "marks": { "type": "string", "nullable": true, "example": "Белое пятнышко на груди" },
+          "clinic_url": { "type": "string", "nullable": true, "example": "https://vet-friend.example.ru" },
+          "doctor_name": { "type": "string", "nullable": true, "example": "Е. А. Смирнова" }
+        }
+      },
+      "PetOut": {
+        "allOf": [
+          { "$ref": "#/components/schemas/PetCreate" },
+          {
+            "type": "object",
+            "properties": {
+              "id": { "type": "integer", "example": 1 },
+              "owner_id": { "type": "integer", "example": 1 },
+              "share_code": { "type": "string", "example": "PET-MURK-4F92-88A1" },
+              "is_shared": { "type": "boolean", "example": true }
+            }
+          }
+        ]
+      },
+      "HealthRecordCreate": {
+        "type": "object",
+        "required": ["record_type", "event_date", "title"],
+        "properties": {
+          "record_type": { "type": "string", "enum": ["vaccination", "parasite_treatment", "vet_visit", "other"], "example": "vaccination" },
+          "event_date": { "type": "string", "format": "date", "example": "2026-04-02" },
+          "title": { "type": "string", "example": "Комплексная прививка Нобивак" },
+          "medicine_name": { "type": "string", "nullable": true, "example": "Нобивак Tricat Trio" },
+          "clinic": { "type": "string", "nullable": true, "example": "Ветклиника Друг" },
+          "doctor": { "type": "string", "nullable": true, "example": "Е. А. Смирнова" },
+          "result": { "type": "string", "nullable": true, "example": "Осмотр в норме" },
+          "next_date": { "type": "string", "format": "date", "nullable": true, "example": "2027-04-02" }
+        }
+      },
+      "MealPlanCreate": {
+        "type": "object",
+        "required": ["food", "time"],
+        "properties": {
+          "food": { "type": "string", "example": "Влажный корм с индейкой, 85 г" },
+          "time": { "type": "string", "example": "08:00", "description": "Время кормления или начало интервала (ЧЧ:ММ МСК)" },
+          "end_time": { "type": "string", "nullable": true, "example": "09:00", "description": "Конец интервала кормления (если выбран интервал)" },
+          "notes": { "type": "string", "nullable": true, "example": "Утренняя порция" }
+        }
+      },
+      "ReminderCreate": {
+        "type": "object",
+        "required": ["title", "reminder_type", "due_date"],
+        "properties": {
+          "title": { "type": "string", "example": "Дать Омега-3" },
+          "reminder_type": { "type": "string", "example": "Препарат" },
+          "due_date": { "type": "string", "format": "date", "example": "2026-10-18" },
+          "at": { "type": "string", "example": "2026-10-18T20:00:00+03:00" },
+          "interval_days": { "type": "integer", "nullable": true, "example": 1 },
+          "interval_months": { "type": "integer", "nullable": true, "example": null }
+        }
+      },
+      "MatchProfileCreate": {
+        "type": "object",
+        "required": ["name", "species"],
+        "properties": {
+          "name": { "type": "string", "example": "Мурка" },
+          "species": { "type": "string", "example": "Кошка" },
+          "breed": { "type": "string", "example": "Шотландская вислоухая" },
+          "sex": { "type": "string", "example": "Самка" },
+          "vaccinated": { "type": "string", "example": "Да, все по возрасту" },
+          "sterilized": { "type": "string", "example": "Да" },
+          "purpose": { "type": "string", "example": "Совместные прогулки и игры" },
+          "city": { "type": "string", "example": "Москва, Парк Горького" },
+          "bio": { "type": "string", "example": "Спокойная и дружелюбная кошечка" },
+          "owner_name": { "type": "string", "example": "Илья" },
+          "owner_contact": { "type": "string", "example": "Telegram: @ilya_petcare" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": ["Системные маршруты"],
+        "summary": "Проверка состояния сервера (Healthcheck)",
+        "responses": {
+          "200": {
+            "description": "Сервис работает штатно"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": ["Авторизация и профиль"],
+        "summary": "Регистрация нового пользователя",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserRegister" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Пользователь создан, возвращён JWT-токен",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TokenResponse" }
+              }
+            }
+          },
+          "400": { "description": "Email уже зарегистрирован" }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": ["Авторизация и профиль"],
+        "summary": "Вход по email и паролю",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserLogin" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный вход",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TokenResponse" }
+              }
+            }
+          },
+          "401": { "description": "Неверный email или пароль" }
+        }
+      }
+    },
+    "/api/v1/auth/demo-login/{account_id}": {
+      "post": {
+        "tags": ["Авторизация и профиль"],
+        "summary": "Быстрый вход в демо-аккаунт (1 — Илья, 2 — Анна)",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "enum": [1, 2], "default": 1 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Токен и данные демо-пользователя",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TokenResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/session": {
+      "get": {
+        "tags": ["Авторизация и профиль"],
+        "summary": "Проверка текущей сессии пользователя",
+        "security": [{ "HTTPBearer": [] }],
+        "responses": {
+          "200": {
+            "description": "Профиль авторизованного пользователя",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserOut" }
+              }
+            }
+          },
+          "401": { "description": "Не авторизован" }
+        }
+      }
+    },
+    "/api/v1/auth/user": {
+      "put": {
+        "tags": ["Авторизация и профиль"],
+        "summary": "Обновление профиля пользователя",
+        "security": [{ "HTTPBearer": [] }],
+        "responses": {
+          "200": { "description": "Обновлённый профиль пользователя" }
+        }
+      }
+    },
+    "/api/v1/pets": {
+      "get": {
+        "tags": ["Питомцы и совместный уход"],
+        "summary": "Список всех питомцев пользователя (своих и совместных)",
+        "security": [{ "HTTPBearer": [] }],
+        "responses": {
+          "200": { "description": "Массив карточек питомцев" }
+        }
+      },
+      "post": {
+        "tags": ["Питомцы и совместный уход"],
+        "summary": "Создать карточку питомца",
+        "security": [{ "HTTPBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PetCreate" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Созданная карточка питомца" }
+        }
+      }
+    },
+    "/api/v1/pets/join-by-code": {
+      "post": {
+        "tags": ["Питомцы и совместный уход"],
+        "summary": "Подключиться к питомцу по коду совместного ухода",
+        "security": [{ "HTTPBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["invite_code"],
+                "properties": {
+                  "invite_code": { "type": "string", "example": "PET-MURK-4F92-88A1" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Питомец успешно подключён к аккаунту" },
+          "404": { "description": "Код не найден" }
+        }
+      }
+    },
+    "/api/v1/pets/{pet_id}": {
+      "get": {
+        "tags": ["Питомцы и совместный уход"],
+        "summary": "Получить полную карточку питомца со всеми вложенными данными",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Детальная карточка питомца" } }
+      },
+      "put": {
+        "tags": ["Питомцы и совместный уход"],
+        "summary": "Обновить карточку питомца",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Обновлённая карточка" } }
+      },
+      "delete": {
+        "tags": ["Питомцы и совместный уход"],
+        "summary": "Удалить питомца или выйти из совместного ухода",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "204": { "description": "Удалено" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/health-records": {
+      "get": {
+        "tags": ["Здоровье, вес и назначения"],
+        "summary": "Список записей о здоровье питомца",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Список записей здоровья" } }
+      },
+      "post": {
+        "tags": ["Здоровье, вес и назначения"],
+        "summary": "Добавить запись о здоровье (прививка, обработка, приём врача)",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/HealthRecordCreate" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Создана запись о здоровье и авто-напоминание" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/weights": {
+      "get": {
+        "tags": ["Здоровье, вес и назначения"],
+        "summary": "История измерений веса",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Массив измерений веса" } }
+      },
+      "post": {
+        "tags": ["Здоровье, вес и назначения"],
+        "summary": "Добавить измерение веса",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "201": { "description": "Запись о весе сохранена" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/prescriptions": {
+      "get": {
+        "tags": ["Здоровье, вес и назначения"],
+        "summary": "Список назначений препаратов",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Список назначений" } }
+      },
+      "post": {
+        "tags": ["Здоровье, вес и назначения"],
+        "summary": "Добавить назначение препарата",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "201": { "description": "Назначение создано" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/meal-plans": {
+      "get": {
+        "tags": ["Питание и рацион"],
+        "summary": "Получить ежедневное расписание кормлений",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Список ежедневных кормлений" } }
+      },
+      "post": {
+        "tags": ["Питание и рацион"],
+        "summary": "Добавить ежедневное кормление (точное время или интервал)",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MealPlanCreate" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Расписание кормления создано" } }
+      }
+    },
+    "/api/v1/meal-plans/{plan_id}/toggle": {
+      "patch": {
+        "tags": ["Питание и рацион"],
+        "summary": "Отметить ежедневное кормление выполненным",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [
+          { "name": "plan_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "completed_on", "in": "query", "required": false, "schema": { "type": "string", "example": "2026-10-18" } }
+        ],
+        "responses": { "200": { "description": "Статус обновлён" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/feeding-logs": {
+      "get": {
+        "tags": ["Питание и рацион"],
+        "summary": "История фактических кормлений",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Список записей дневника кормлений" } }
+      },
+      "post": {
+        "tags": ["Питание и рацион"],
+        "summary": "Записать фактическое кормление в дневник",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "201": { "description": "Кормление записано" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/nutrition": {
+      "get": {
+        "tags": ["Питание и рацион"],
+        "summary": "Список оценок кормов и рационов",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Список оценок кормов" } }
+      },
+      "post": {
+        "tags": ["Питание и рацион"],
+        "summary": "Добавить оценку корма, лакомства или добавки",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "201": { "description": "Оценка корма сохранена" } }
+      }
+    },
+    "/api/v1/reminders": {
+      "get": {
+        "tags": ["Уход и напоминания"],
+        "summary": "Список всех напоминаний по всем доступным питомцам",
+        "security": [{ "HTTPBearer": [] }],
+        "responses": { "200": { "description": "Массив напоминаний" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/reminders": {
+      "post": {
+        "tags": ["Уход и напоминания"],
+        "summary": "Создать напоминание по уходу (разовое или с интервалом повторения)",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ReminderCreate" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Напоминание создано" } }
+      }
+    },
+    "/api/v1/reminders/{reminder_id}/action": {
+      "patch": {
+        "tags": ["Уход и напоминания"],
+        "summary": "Изменить статус (completed / skipped / pending) или перенести время напоминания",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "reminder_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Напоминание обновлено" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/documents": {
+      "get": {
+        "tags": ["Документы и ИИ-распознавание"],
+        "summary": "Список документов питомца",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Список документов" } }
+      },
+      "post": {
+        "tags": ["Документы и ИИ-распознавание"],
+        "summary": "Сохранить документ в архив питомца",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "201": { "description": "Документ сохранён" } }
+      }
+    },
+    "/api/v1/documents/recognize": {
+      "post": {
+        "tags": ["Документы и ИИ-распознавание"],
+        "summary": "ИИ-распознавание текста с фото ветеринарного документа через LLM Proxy",
+        "security": [{ "HTTPBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Изображение документа (JPG, PNG или WebP, до 10 МБ)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Распознанный текст документа",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "text": { "type": "string", "example": "Ветеринарная клиника «Друг». Пациент: Мурка. Диагноз: клинически здорова." }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Файл пуст" },
+          "413": { "description": "Максимальный размер — 10 МБ" },
+          "415": { "description": "Поддерживаются JPG, PNG и WebP" },
+          "502": { "description": "Ошибка сервиса распознавания (LLM Proxy)" }
+        }
+      }
+    },
+    "/api/v1/pets/{pet_id}/shopping": {
+      "get": {
+        "tags": ["Список покупок"],
+        "summary": "Получить список покупок питомца",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Массив покупок" } }
+      },
+      "post": {
+        "tags": ["Список покупок"],
+        "summary": "Добавить товар в список покупок",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "201": { "description": "Товар добавлен" } }
+      }
+    },
+    "/api/v1/shopping/{item_id}/toggle": {
+      "patch": {
+        "tags": ["Список покупок"],
+        "summary": "Отметить товар купленным / снять отметку",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Статус товара изменён" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/activity": {
+      "get": {
+        "tags": ["Журнал активности"],
+        "summary": "Получить последние 50 записей журнала ухода",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Лента действий" } }
+      },
+      "post": {
+        "tags": ["Журнал активности"],
+        "summary": "Записать действие в журнал ухода",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "201": { "description": "Действие добавлено" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/match-data": {
+      "get": {
+        "tags": ["Знакомства питомцев (Pet Match)"],
+        "summary": "Получить анкету питомца, рекомендованные пары и лайки",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Данные Pet Match с рассчитанным match_score" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/match-profile": {
+      "post": {
+        "tags": ["Знакомства питомцев (Pet Match)"],
+        "summary": "Создать или обновить анкету питомца для знакомств",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MatchProfileCreate" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Анкета сохранена" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/match-decision": {
+      "post": {
+        "tags": ["Знакомства питомцев (Pet Match)"],
+        "summary": "Поставить лайк (like) или пропустить (skip) анкету кандидата",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Решение сохранено, возвращён признак взаимности" } }
+      }
+    },
+    "/api/v1/pets/{pet_id}/match-reset": {
+      "post": {
+        "tags": ["Знакомства питомцев (Pet Match)"],
+        "summary": "Сбросить пропущенные анкеты для повторного просмотра",
+        "security": [{ "HTTPBearer": [] }],
+        "parameters": [{ "name": "pet_id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Пропущенные анкеты сброшены" } }
+      }
+    }
+  }
+}

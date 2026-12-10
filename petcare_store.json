@@ -1,0 +1,835 @@
+{
+  "nextId": 175,
+  "users": [
+    {
+      "id": 1,
+      "full_name": "Илья",
+      "email": "demo1@petcare.app",
+      "password_hash": "fd35fb3817a039f285208650bc0509d0c4805f852cdb2872dd3cf88c02f2720e",
+      "timezone": "Europe/Moscow"
+    },
+    {
+      "id": 2,
+      "full_name": "Анна",
+      "email": "demo2@petcare.app",
+      "password_hash": "ef32119d1646123c45622afe6de17d1fc6b0b4f6eea0c88ac910fd769180b841",
+      "timezone": "Europe/Moscow"
+    },
+    {
+      "id": 166,
+      "full_name": "никита пастухов",
+      "email": "cvet-cila@list.ru",
+      "password_hash": "411f8426f43648f0b2cb448dc575d8d7b8826e476d2ea5918d2e332e28780c69",
+      "timezone": "Europe/Moscow"
+    }
+  ],
+  "pets": [
+    {
+      "id": 1,
+      "owner_id": 1,
+      "name": "Барсик",
+      "species": "Кот",
+      "breed": "Британская короткошёрстная",
+      "birth_date": "2023-08-16",
+      "sex": "Самец",
+      "sterilized": true,
+      "microchip_number": "643094100001234",
+      "notes": "Любит спать у окна на подушке и наблюдать за птицами",
+      "marks": "Аллергия на курицу (зуд ушей)",
+      "photo_file_id": null,
+      "clinic_url": "https://vet-friend.example.ru",
+      "doctor_name": "А. Соколова",
+      "avatar_bg": "lavender",
+      "avatar_accessory": "bow",
+      "share_code": "PET-BARS-8F92-K4M9"
+    },
+    {
+      "id": 2,
+      "owner_id": 1,
+      "name": "Луна",
+      "species": "Кошка",
+      "breed": "Метис",
+      "birth_date": "2025-02-16",
+      "sex": "Самка",
+      "sterilized": false,
+      "microchip_number": null,
+      "notes": "Очень общительная и игривая, любит запрыгивать на плечи",
+      "marks": "",
+      "photo_file_id": null,
+      "clinic_url": "https://dobry-doctor.example.ru",
+      "doctor_name": "А. Соколова",
+      "avatar_bg": "peach",
+      "avatar_accessory": "none",
+      "share_code": "PET-LUNA-4X91-W7M2"
+    },
+    {
+      "id": 3,
+      "owner_id": 2,
+      "name": "Рекс",
+      "species": "Собака",
+      "breed": "Немецкая овчарка",
+      "birth_date": "2022-04-10",
+      "sex": "Самец",
+      "sterilized": true,
+      "microchip_number": "643094100099881",
+      "notes": "Обучен курсу ОКД, знает все команды. Очень преданный, обожает плавать и бегать за мячом.",
+      "marks": "Чувствительное пищеварение, только беззерновой рацион",
+      "photo_file_id": null,
+      "clinic_url": "https://hatiko-vet.example.ru",
+      "doctor_name": "В. М. Белов",
+      "avatar_bg": "mint",
+      "avatar_accessory": "crown",
+      "share_code": "PET-REXX-3F88-P9D1"
+    },
+    {
+      "id": 4,
+      "owner_id": 2,
+      "name": "Майло",
+      "species": "Собака",
+      "breed": "Вельш-корги пемброк",
+      "birth_date": "2024-11-20",
+      "sex": "Самец",
+      "sterilized": false,
+      "microchip_number": null,
+      "notes": "Очень весёлый и дружелюбный щенок корги, обожает обниматься и выпрашивать внимание",
+      "marks": "",
+      "photo_file_id": null,
+      "clinic_url": "https://hatiko-vet.example.ru",
+      "doctor_name": "В. М. Белов",
+      "avatar_bg": "lavender",
+      "avatar_accessory": "bow",
+      "share_code": "PET-MILO-6A72-Q2B4"
+    },
+    {
+      "id": 167,
+      "owner_id": 166,
+      "name": "шарик",
+      "species": "собака",
+      "breed": "овчарка",
+      "birth_date": "2026-10-09",
+      "sex": "Самец",
+      "sterilized": false,
+      "microchip_number": null,
+      "notes": null,
+      "marks": null,
+      "photo_file_id": null,
+      "clinic_url": null,
+      "doctor_name": null,
+      "avatar_bg": "lavender",
+      "avatar_accessory": "none",
+      "share_code": "PET-Q2BU-82MU-NJJ2-SHQG"
+    }
+  ],
+  "pet_members": [],
+  "health_records": [
+    {
+      "id": 101,
+      "pet_id": 1,
+      "record_type": "vaccination",
+      "event_date": "2026-08-12",
+      "title": "Комплексная прививка Мультифел-4",
+      "medicine_name": "Мультифел-4",
+      "clinic": "ВетКлиника Друг",
+      "doctor": "А. Соколова",
+      "result": "Перенёс отлично, температура в норме",
+      "comment": "Ежегодная ревакцинация от панлейкопении и ринотрахеита",
+      "next_date": "2027-08-12"
+    },
+    {
+      "id": 102,
+      "pet_id": 1,
+      "record_type": "parasite_treatment",
+      "event_date": "2026-09-12",
+      "title": "Обработка от паразитов",
+      "medicine_name": "Мильбемакс для кошек",
+      "comment": "Профилактика перед плановой вакцинацией",
+      "next_date": "2026-12-12"
+    },
+    {
+      "id": 103,
+      "pet_id": 1,
+      "record_type": "vet_visit",
+      "event_date": "2026-09-28",
+      "title": "Плановый осмотр и стоматолог",
+      "clinic": "ВетКлиника Друг",
+      "doctor": "А. Соколова",
+      "vet_conclusion": "Зубы чистые, десны здоровые, прикус правильный"
+    },
+    {
+      "id": 125,
+      "pet_id": 2,
+      "record_type": "vet_visit",
+      "event_date": "2026-09-28",
+      "title": "Первичный осмотр котенка",
+      "clinic": "Добрый доктор",
+      "doctor": "А. Соколова",
+      "vet_conclusion": "Развитие соответствует возрасту, здорова"
+    },
+    {
+      "id": 131,
+      "pet_id": 3,
+      "record_type": "vaccination",
+      "event_date": "2026-05-15",
+      "title": "Вакцинация Нобивак DHPPi + Rabies",
+      "medicine_name": "Nobivac DHPPi + R (бешенство)",
+      "clinic": "Хатико ВетСервис",
+      "doctor": "В. М. Белов",
+      "result": "Вакцинация прошла без осложнений",
+      "comment": "Ежегодная комплексная вакцинация",
+      "next_date": "2027-05-15"
+    },
+    {
+      "id": 132,
+      "pet_id": 3,
+      "record_type": "parasite_treatment",
+      "event_date": "2026-08-01",
+      "title": "Защита от клещей и блох",
+      "medicine_name": "Бравекто 20–40 кг",
+      "comment": "Таблетка длительного действия на 12 недель",
+      "next_date": "2026-11-01"
+    },
+    {
+      "id": 133,
+      "pet_id": 3,
+      "record_type": "vet_visit",
+      "event_date": "2026-09-10",
+      "title": "Ежегодный кардио-чекап овчарки",
+      "clinic": "Хатико ВетСервис",
+      "doctor": "В. М. Белов",
+      "vet_conclusion": "ЭхоКГ без патологий, ритм синусовый, сердце в отличной форме"
+    },
+    {
+      "id": 151,
+      "pet_id": 4,
+      "record_type": "vaccination",
+      "event_date": "2026-07-10",
+      "title": "Вакцинация Эурикан DHPPi2-L",
+      "medicine_name": "Eurican DHPPi2-L",
+      "clinic": "Хатико ВетСервис",
+      "doctor": "В. М. Белов",
+      "result": "Перенёс без побочных эффектов",
+      "next_date": "2027-07-10"
+    }
+  ],
+  "weights": [
+    {
+      "id": 104,
+      "pet_id": 1,
+      "date": "2026-06-16",
+      "kg": 4.2
+    },
+    {
+      "id": 105,
+      "pet_id": 1,
+      "date": "2026-07-16",
+      "kg": 4.4
+    },
+    {
+      "id": 106,
+      "pet_id": 1,
+      "date": "2026-08-16",
+      "kg": 4.3
+    },
+    {
+      "id": 107,
+      "pet_id": 1,
+      "date": "2026-09-16",
+      "kg": 4.5
+    },
+    {
+      "id": 108,
+      "pet_id": 1,
+      "date": "2026-10-15",
+      "kg": 4.6
+    },
+    {
+      "id": 126,
+      "pet_id": 2,
+      "date": "2026-08-16",
+      "kg": 3
+    },
+    {
+      "id": 127,
+      "pet_id": 2,
+      "date": "2026-10-14",
+      "kg": 3.2
+    },
+    {
+      "id": 134,
+      "pet_id": 3,
+      "date": "2026-05-10",
+      "kg": 34
+    },
+    {
+      "id": 135,
+      "pet_id": 3,
+      "date": "2026-07-10",
+      "kg": 34.8
+    },
+    {
+      "id": 136,
+      "pet_id": 3,
+      "date": "2026-09-10",
+      "kg": 35.2
+    },
+    {
+      "id": 137,
+      "pet_id": 3,
+      "date": "2026-10-15",
+      "kg": 35.5
+    },
+    {
+      "id": 152,
+      "pet_id": 4,
+      "date": "2026-07-20",
+      "kg": 10.8
+    },
+    {
+      "id": 153,
+      "pet_id": 4,
+      "date": "2026-09-20",
+      "kg": 11.5
+    },
+    {
+      "id": 154,
+      "pet_id": 4,
+      "date": "2026-10-16",
+      "kg": 12
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": 109,
+      "pet_id": 1,
+      "name": "Витамины Beaphar Top 10",
+      "dose": "1 таблетка в день",
+      "start_date": "2026-10-01",
+      "duration": "30 дней",
+      "times": "09:00",
+      "status": "Активно"
+    },
+    {
+      "id": 138,
+      "pet_id": 3,
+      "name": "Хондропротекторы Stride Plus",
+      "dose": "4 мл в утреннее кормление",
+      "start_date": "2026-09-15",
+      "duration": "60 дней",
+      "times": "08:00",
+      "status": "Активно"
+    }
+  ],
+  "meal_plans": [
+    {
+      "id": 110,
+      "pet_id": 1,
+      "food": "Индейка с тыквой (паштет), 60 г",
+      "time": "08:30",
+      "end_time": null,
+      "notes": "Комнатная температура, порция 60 г",
+      "completed_on": "2026-10-17"
+    },
+    {
+      "id": 111,
+      "pet_id": 1,
+      "food": "Сухой корм Grandorf White Fish, 40 г",
+      "time": "19:30",
+      "end_time": null,
+      "notes": "Свежая фильтрованная вода в поилке",
+      "completed_on": null
+    },
+    {
+      "id": 128,
+      "pet_id": 2,
+      "food": "Monge Kitten влажный корм, 85 г",
+      "time": "09:00",
+      "end_time": null,
+      "notes": "Утреннее кормление",
+      "completed_on": null
+    },
+    {
+      "id": 129,
+      "pet_id": 2,
+      "food": "Monge Kitten влажный корм, 85 г",
+      "time": "18:30",
+      "end_time": null,
+      "notes": "Вечернее кормление",
+      "completed_on": null
+    },
+    {
+      "id": 139,
+      "pet_id": 3,
+      "food": "Говядина с кабачком и рисом, 450 г",
+      "time": "08:00",
+      "end_time": null,
+      "notes": "Добавить в порцию витамины для суставов",
+      "completed_on": "2026-10-17"
+    },
+    {
+      "id": 140,
+      "pet_id": 3,
+      "food": "Сухой корм Acana Grass-Fed Lamb, 300 г",
+      "time": "20:00",
+      "end_time": null,
+      "notes": "После вечерней полуторачасовой прогулки",
+      "completed_on": null
+    },
+    {
+      "id": 155,
+      "pet_id": 4,
+      "food": "Корм Farmina N&D Puppy Mini, 120 г",
+      "time": "08:30",
+      "end_time": null,
+      "notes": "Для щенков мелких пород",
+      "completed_on": null
+    },
+    {
+      "id": 156,
+      "pet_id": 4,
+      "food": "Корм Farmina N&D Puppy Mini, 120 г",
+      "time": "18:30",
+      "end_time": null,
+      "notes": "Вечерняя порция",
+      "completed_on": null
+    }
+  ],
+  "feeding_logs": [
+    {
+      "id": 112,
+      "pet_id": 1,
+      "food": "Индейка с тыквой (паштет), 60 г",
+      "amount": "60 г",
+      "notes": "Съел всё с удовольствием",
+      "meal_plan_id": 110,
+      "completion_day": "2026-10-17",
+      "actor": "Илья",
+      "at": "2026-10-17T22:24:52.713Z"
+    },
+    {
+      "id": 141,
+      "pet_id": 3,
+      "food": "Говядина с кабачком и рисом, 450 г",
+      "amount": "450 г",
+      "notes": "Съел с отличным аппетитом",
+      "meal_plan_id": 139,
+      "completion_day": "2026-10-17",
+      "actor": "Анна",
+      "at": "2026-10-17T22:24:52.713Z"
+    }
+  ],
+  "nutrition_logs": [
+    {
+      "id": 113,
+      "pet_id": 1,
+      "food_name": "Grandorf Белая рыба с рисом",
+      "brand": "Grandorf",
+      "kind": "food",
+      "date": "2026-10-10",
+      "liked": "yes",
+      "tolerated": "yes",
+      "adverse_reactions": null,
+      "price": 1450,
+      "notes": "Ест охотно, стул и шерсть в идеальном состоянии",
+      "created_at": "2026-10-17T22:24:52.713Z"
+    },
+    {
+      "id": 114,
+      "pet_id": 1,
+      "food_name": "Корм с курицей и печенью",
+      "brand": "Whiskas",
+      "kind": "food",
+      "date": "2026-09-30",
+      "liked": "yes",
+      "tolerated": "no",
+      "adverse_reactions": "Зуд, расчёсы за ушами",
+      "price": 420,
+      "notes": "Появилась аллергическая реакция, курица исключена",
+      "created_at": "2026-10-17T22:24:52.713Z"
+    },
+    {
+      "id": 115,
+      "pet_id": 1,
+      "food_name": "Мясные палочки с лососем",
+      "brand": "Мнямс",
+      "kind": "treat",
+      "date": "2026-10-14",
+      "liked": "yes",
+      "tolerated": "yes",
+      "adverse_reactions": null,
+      "price": 190,
+      "notes": "Любимое лакомство",
+      "created_at": "2026-10-17T22:24:52.713Z"
+    },
+    {
+      "id": 142,
+      "pet_id": 3,
+      "food_name": "Acana Grass-Fed Lamb беззерновой",
+      "brand": "Acana",
+      "kind": "food",
+      "date": "2026-09-15",
+      "liked": "yes",
+      "tolerated": "yes",
+      "adverse_reactions": null,
+      "price": 8200,
+      "notes": "Идеально подходит для чувствительного ЖКТ овчарки",
+      "created_at": "2026-10-17T22:24:52.713Z"
+    },
+    {
+      "id": 143,
+      "pet_id": 3,
+      "food_name": "Сушёное говяжье лёгкое кусочками",
+      "brand": "Деревенские лакомства",
+      "kind": "treat",
+      "date": "2026-10-05",
+      "liked": "yes",
+      "tolerated": "yes",
+      "adverse_reactions": null,
+      "price": 340,
+      "notes": "Используется для поощрения на дрессировочной площадке",
+      "created_at": "2026-10-17T22:24:52.713Z"
+    }
+  ],
+  "reminders": [
+    {
+      "id": 116,
+      "pet_id": 1,
+      "title": "Приём у ветеринара (плановый чекап)",
+      "reminder_type": "vet_visit",
+      "due_date": "2026-10-18",
+      "at": "2026-10-18T12:00:00+03:00",
+      "status": "pending",
+      "is_completed": false
+    },
+    {
+      "id": 117,
+      "pet_id": 1,
+      "title": "Обработка каплями от блох и клещей",
+      "reminder_type": "procedure",
+      "due_date": "2026-10-22",
+      "at": "2026-10-22T10:00:00+03:00",
+      "status": "pending",
+      "is_completed": false,
+      "interval_days": 30
+    },
+    {
+      "id": 144,
+      "pet_id": 3,
+      "title": "Вечерняя тренировка ОКД на площадке",
+      "reminder_type": "procedure",
+      "due_date": "2026-10-17",
+      "at": "2026-10-17T19:00:00+03:00",
+      "status": "pending",
+      "is_completed": false
+    },
+    {
+      "id": 145,
+      "pet_id": 3,
+      "title": "Стрижка когтей и гигиена ушей",
+      "reminder_type": "procedure",
+      "due_date": "2026-10-20",
+      "at": "2026-10-20T11:00:00+03:00",
+      "status": "pending",
+      "is_completed": false,
+      "interval_days": 14
+    }
+  ],
+  "documents": [
+    {
+      "id": 118,
+      "pet_id": 1,
+      "title": "Международный ветеринарный паспорт",
+      "doc_type": "passport",
+      "date": "2023-09-01",
+      "file_name": "barsik_vet_passport.pdf",
+      "file_data": ""
+    },
+    {
+      "id": 119,
+      "pet_id": 1,
+      "title": "Биохимический анализ крови (август)",
+      "doc_type": "conclusion",
+      "date": "2026-08-15",
+      "file_name": "blood_test_barsik.pdf",
+      "file_data": ""
+    },
+    {
+      "id": 130,
+      "pet_id": 2,
+      "title": "Свидетельство о чипировании и вакцинации",
+      "doc_type": "passport",
+      "date": "2025-05-20",
+      "file_name": "luna_chip_certificate.pdf",
+      "file_data": ""
+    },
+    {
+      "id": 146,
+      "pet_id": 3,
+      "title": "Родословная РКФ / Свидетельство о происхождении",
+      "doc_type": "passport",
+      "date": "2022-06-01",
+      "file_name": "rkf_pedigree_rex.pdf",
+      "file_data": ""
+    },
+    {
+      "id": 147,
+      "pet_id": 3,
+      "title": "Международный ветеринарный паспорт",
+      "doc_type": "passport",
+      "date": "2022-05-20",
+      "file_name": "rex_passport.pdf",
+      "file_data": ""
+    },
+    {
+      "id": 157,
+      "pet_id": 4,
+      "title": "Щенячья метрика РКФ",
+      "doc_type": "passport",
+      "date": "2025-01-15",
+      "file_name": "milo_puppy_card.pdf",
+      "file_data": ""
+    }
+  ],
+  "shopping_items": [
+    {
+      "id": 120,
+      "pet_id": 1,
+      "title": "Сухой корм Grandorf 2 кг",
+      "quantity": "1 уп",
+      "is_done": false
+    },
+    {
+      "id": 121,
+      "pet_id": 1,
+      "title": "Древесный эко-наполнитель",
+      "quantity": "15 л",
+      "is_done": true,
+      "bought_by": "Илья"
+    },
+    {
+      "id": 122,
+      "pet_id": 1,
+      "title": "Когтеточка из джута угловая",
+      "quantity": "1 шт",
+      "is_done": false
+    },
+    {
+      "id": 148,
+      "pet_id": 3,
+      "title": "Шлейка анатомическая эргономичная",
+      "quantity": "размер L",
+      "is_done": true,
+      "bought_by": "Анна"
+    },
+    {
+      "id": 149,
+      "pet_id": 3,
+      "title": "Светящийся ошейник для вечерних прогулок",
+      "quantity": "1 шт",
+      "is_done": false
+    },
+    {
+      "id": 150,
+      "pet_id": 3,
+      "title": "Мяч Chuckit Ultra Ball сверхпрочный",
+      "quantity": "2 шт",
+      "is_done": false
+    }
+  ],
+  "activities": [
+    {
+      "id": 175,
+      "pet_id": 167,
+      "actor": "никита пастухов",
+      "action": "Оценил(а) анкету Рокки в Знакомствах",
+      "icon": "💚",
+      "at": "2026-10-17T23:37:28.910Z"
+    },
+    {
+      "id": 168,
+      "pet_id": 167,
+      "actor": "никита пастухов",
+      "action": "Добавил(а) питомца шарик",
+      "icon": "🐾",
+      "at": "2026-10-17T23:31:07.390Z"
+    },
+    {
+      "id": 123,
+      "pet_id": 1,
+      "actor": "Илья",
+      "action": "Покормил Барсика утренней порцией",
+      "icon": "🍽️",
+      "at": "2026-10-17T22:24:52.713Z"
+    },
+    {
+      "id": 124,
+      "pet_id": 1,
+      "actor": "Илья",
+      "action": "Измерил вес: 4.6 кг",
+      "icon": "⚖️",
+      "at": "2026-10-17T17:24:52.713Z"
+    }
+  ],
+  "match_profiles": [
+    {
+      "id": 901,
+      "pet_id": null,
+      "owner_id": 99,
+      "name": "Мишель",
+      "species": "Кошка",
+      "breed": "Британская короткошёрстная",
+      "birth_date": "2023-11-10",
+      "sex": "Самка",
+      "vaccinated": "Да, все по возрасту (Мультифел-4, Рабиес)",
+      "sterilized": "Нет",
+      "purpose": "Вязка / поиск пары",
+      "city": "Москва, Хамовники",
+      "bio": "Ласковая британская кошечка голубого окраса с родословной WCF. Спокойная, чистоплотная, с актуальными прививками. Ищем британского котика или друзей по породе.",
+      "owner_name": "Екатерина Смирнова",
+      "owner_contact": "Telegram: @ekaterina_britcat · +7 (916) 442-18-90",
+      "photo": null,
+      "is_published": true,
+      "created_at": "2026-10-17T23:18:58.098Z"
+    },
+    {
+      "id": 902,
+      "pet_id": null,
+      "owner_id": 99,
+      "name": "Оливер",
+      "species": "Кот",
+      "breed": "Шотландская прямоухая (Скоттиш-страйт)",
+      "birth_date": "2024-02-14",
+      "sex": "Самец",
+      "vaccinated": "Да, все по возрасту (Пуревакс)",
+      "sterilized": "Нет",
+      "purpose": "Вязка / поиск пары",
+      "city": "Москва, Сокольники",
+      "bio": "Интеллигентный шотландский страйт золотистого окраса. Отлично ладит с вислоухими кошечками, ветпаспорт и тесты на руках.",
+      "owner_name": "Дмитрий Волков",
+      "owner_contact": "Telegram: @dmitry_scottish · +7 (926) 715-33-04",
+      "photo": null,
+      "is_published": true,
+      "created_at": "2026-10-17T23:18:58.098Z"
+    },
+    {
+      "id": 903,
+      "pet_id": null,
+      "owner_id": 99,
+      "name": "Симба",
+      "species": "Кот",
+      "breed": "Британская короткошёрстная",
+      "birth_date": "2023-05-20",
+      "sex": "Самец",
+      "vaccinated": "Да, все по возрасту",
+      "sterilized": "Да",
+      "purpose": "Дружба и совместные игры",
+      "city": "Москва, Пресня",
+      "bio": "Крупный плюшевый британец, обожает интерактивные игрушки и когтеточки-комплексы. Будем рады знакомству с владельцами британцев по соседству!",
+      "owner_name": "Алина Морозова",
+      "owner_contact": "Telegram: @alina_simba · +7 (903) 558-92-11",
+      "photo": null,
+      "is_published": true,
+      "created_at": "2026-10-17T23:18:58.098Z"
+    },
+    {
+      "id": 904,
+      "pet_id": null,
+      "owner_id": 99,
+      "name": "Клео",
+      "species": "Кошка",
+      "breed": "Шотландская вислоухая",
+      "birth_date": "2024-05-01",
+      "sex": "Самка",
+      "vaccinated": "Да, все по возрасту",
+      "sterilized": "Да",
+      "purpose": "Дружба и прогулки",
+      "city": "Москва, Парк Горького",
+      "bio": "Нежная и любознательная кошечка, приучена к шлейке и переноске-рюкзаку. Ищем друзей для спокойных прогулок в тёплую погоду.",
+      "owner_name": "Максим Лебедев",
+      "owner_contact": "Telegram: @max_kleo · +7 (985) 210-64-77",
+      "photo": null,
+      "is_published": true,
+      "created_at": "2026-10-17T23:18:58.098Z"
+    },
+    {
+      "id": 905,
+      "pet_id": null,
+      "owner_id": 99,
+      "name": "Грета",
+      "species": "Собака",
+      "breed": "Немецкая овчарка",
+      "birth_date": "2022-09-12",
+      "sex": "Самка",
+      "vaccinated": "Да, все по возрасту (Нобивак DHPPi+RL)",
+      "sterilized": "Нет",
+      "purpose": "Дружба и совместные прогулки",
+      "city": "Москва, Измайловский парк",
+      "bio": "Воспитанная немецкая овчарка чепрачного окраса, диплом ОКД-1. Обожает активные пробежки в лесопарке и игру с пуллером.",
+      "owner_name": "Сергей Орлов",
+      "owner_contact": "Telegram: @sergey_gsd · +7 (915) 884-20-19",
+      "photo": null,
+      "is_published": true,
+      "created_at": "2026-10-17T23:18:58.098Z"
+    },
+    {
+      "id": 906,
+      "pet_id": null,
+      "owner_id": 99,
+      "name": "Бейли",
+      "species": "Собака",
+      "breed": "Вельш-корги пемброк",
+      "birth_date": "2024-09-05",
+      "sex": "Самка",
+      "vaccinated": "Да, все по возрасту (Эурикан)",
+      "sterilized": "Нет",
+      "purpose": "Совместные игры и прогулки",
+      "city": "Москва, Патриаршие пруды",
+      "bio": "Солнечная девочка корги рыже-белого окраса! Обожает компании других корги, догонялки на площадке и совместные фотосессии.",
+      "owner_name": "Мария Ковалёва",
+      "owner_contact": "Telegram: @maria_corgi · +7 (925) 339-47-82",
+      "photo": null,
+      "is_published": true,
+      "created_at": "2026-10-17T23:18:58.098Z"
+    },
+    {
+      "id": 907,
+      "pet_id": null,
+      "owner_id": 99,
+      "name": "Арчи",
+      "species": "Собака",
+      "breed": "Золотистый ретривер",
+      "birth_date": "2023-03-18",
+      "sex": "Самец",
+      "vaccinated": "Да, все по возрасту",
+      "sterilized": "Да",
+      "purpose": "Дружба и прогулки",
+      "city": "Москва, Воробьёвы горы",
+      "bio": "Самый дружелюбный голден ретривер в районе, отлично ладит со щенками и крупными собаками, обожает апортировку и воду.",
+      "owner_name": "Павел Соколов",
+      "owner_contact": "Telegram: @pavel_archie · +7 (905) 612-09-55",
+      "photo": null,
+      "is_published": true,
+      "created_at": "2026-10-17T23:18:58.098Z"
+    },
+    {
+      "id": 908,
+      "pet_id": null,
+      "owner_id": 99,
+      "name": "Рокки",
+      "species": "Собака",
+      "breed": "Вельш-корги кардиган",
+      "birth_date": "2024-04-12",
+      "sex": "Самец",
+      "vaccinated": "Да, все по возрасту",
+      "sterilized": "Нет",
+      "purpose": "Дружба и прогулки",
+      "city": "Москва, Парк Сокольники",
+      "bio": "Улыбчивый корги с пушистым хвостом! Всегда готов к вечерним прогулкам и играм в мяч.",
+      "owner_name": "Ольга Романова",
+      "owner_contact": "Telegram: @olga_rocky · +7 (916) 901-74-33",
+      "photo": null,
+      "is_published": true,
+      "created_at": "2026-10-17T23:18:58.098Z"
+    }
+  ],
+  "match_decisions": []
+}

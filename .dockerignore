@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.github
+__pycache__
+*.pyc
+*.pyo
+*.db
+.env
+.env.*
+!.env.example
+petcare_store.json
