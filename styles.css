@@ -3173,9 +3173,7 @@ input[data-temporal]::-webkit-calendar-picker-indicator {
     column-gap:8px;
     row-gap:0;
     align-items:center;
-    background:#eaf0e5eb;
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
+    background:#eaf0e5;
   }
 
   .sidebar .all-pets,.sidebar-caption,.local-note {
